@@ -1,0 +1,18 @@
+# fail2ban jail for sshd, installed by ssh-hardening's install.sh --fail2ban.
+# https://github.com/andregabrielmelo/ssh-hardening
+#
+# Bans an address for an hour after 5 failures within 10 minutes, and doubles
+# the ban each time the same address comes back.
+# See the bans with: sudo fail2ban-client status sshd
+
+[sshd]
+enabled = true
+backend = systemd
+# "aggressive" also counts connections that fail before authentication
+# (scanners, bad key exchange, no matching algorithm).
+mode = aggressive
+maxretry = 5
+findtime = 10m
+bantime = 1h
+bantime.increment = true
+bantime.maxtime = 1w
