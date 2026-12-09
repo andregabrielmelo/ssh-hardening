@@ -87,6 +87,11 @@ grep -q 'to connect to host 127.0.0.1 port 5432, but the request was denied' /tm
     fail "forwarding to another port allowed: $(cat /tmp/sshd.log)"
 pkill -x sshd || true
 
+echo "--- install.sh with forwarding to any port on one host"
+"$repo/install.sh" --user deploy --permit-open '127.0.0.1:*' --no-reload >/dev/null
+grep -qx 'permitopen 127.0.0.1:\*' <<<"$(effective)" || fail "expected 'permitopen 127.0.0.1:*'"
+if "$repo/install.sh" --user deploy --permit-open '127.0.0.1' --no-reload 2>/dev/null; then fail "accepted a target without a port"; fi
+
 echo "--- install.sh again without forwarding: no forwarding at all"
 "$repo/install.sh" --user deploy --no-reload >/dev/null
 grep -qx "allowtcpforwarding no" <<<"$(effective)" || fail "forwarding still on"

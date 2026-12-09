@@ -34,7 +34,7 @@ sudo ./install.sh --user deploy --permit-open 127.0.0.1:18080 \
 | Option | What it does |
 | --- | --- |
 | `--user NAME` | Allows `NAME` to log in (`AllowUsers`). Repeat it for more users. Required. |
-| `--permit-open HOST:PORT` | Allows local port forwarding (`ssh -L`) to `HOST:PORT` and nowhere else (`AllowTcpForwarding local`, `PermitOpen`). Repeatable. Without it there's no forwarding at all. |
+| `--permit-open HOST:PORT` | Allows local port forwarding (`ssh -L`) to `HOST:PORT` and nowhere else (`AllowTcpForwarding local`, `PermitOpen`). `HOST:*` allows any port on `HOST`, for a service whose port changes, such as one Docker publishes on a random port. Repeatable. Without it there's no forwarding at all. |
 | `--fail2ban` | Installs fail2ban with [the sshd jail](fail2ban/jail.d/sshd.local): an hour's ban after 5 failures in 10 minutes, longer for repeat offenders. |
 | `--ufw` | Turns ufw on: incoming denied, outgoing allowed, and the port(s) sshd listens on allowed. |
 | `--allow PORT/PROTO` | With `--ufw`, also allows a port, such as `443/tcp`. Repeatable. |

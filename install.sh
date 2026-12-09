@@ -26,7 +26,8 @@ in again from a new terminal before closing it.
                          NAME must already log in with a key.
   --permit-open HOST:PORT
                          Allow local port forwarding (ssh -L) to HOST:PORT and
-                         nowhere else (repeatable). Without it, no forwarding.
+                         nowhere else (repeatable); HOST:* allows any port on
+                         HOST. Without it, no forwarding.
   --fail2ban             Install fail2ban with the sshd jail in fail2ban/.
   --ufw                  Turn on ufw: deny incoming, allow SSH and --allow.
   --allow PORT/PROTO     With --ufw, also allow PORT/PROTO, such as 443/tcp
@@ -36,7 +37,7 @@ in again from a new terminal before closing it.
   -h, --help             Show this help.
 
 Example (the Cartly server):
-  sudo ./install.sh --user deploy --permit-open 127.0.0.1:18080 \
+  sudo ./install.sh --user deploy --permit-open '127.0.0.1:*' \
       --fail2ban --ufw --allow 80/tcp --allow 443/tcp
 EOF
 }
@@ -91,7 +92,7 @@ for user in "${users[@]}"; do
     [[ "$user" =~ ^[a-z_][a-z0-9_.-]*$ ]] || die "'$user' isn't a valid user name"
 done
 for target in "${permit_open[@]}"; do
-    [[ "$target" =~ ^[^[:space:]:]+:[0-9]+$ ]] || die "--permit-open '$target' isn't HOST:PORT"
+    [[ "$target" =~ ^[^[:space:]:]+:([0-9]+|\*)$ ]] || die "--permit-open '$target' isn't HOST:PORT or HOST:*"
 done
 for rule in "${allow[@]}"; do
     [[ "$rule" =~ ^[0-9]+(:[0-9]+)?/(tcp|udp)$ ]] || die "--allow '$rule' isn't PORT/tcp or PORT/udp"
